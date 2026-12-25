@@ -1,0 +1,80 @@
+/* Colors and type. Layout (rows, columns, widths, spacing) comes from the layout
+   primitives in the Swift code, which write their own small stylesheet. Light and dark
+   follow the reader's system setting through light-dark(). */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f0e13);
+  --bg-alt: light-dark(#f6f5f8, #1d1a24);
+  --text: light-dark(#1c1b1f, #f1eff4);
+  --muted: light-dark(#5c5862, #aaa5b1);
+  --border: light-dark(#e2dfe4, #2e2b33);
+  --accent: light-dark(#bf3019, #ff8a5c);
+  --button-bg: light-dark(#b93a0c, #c2410c);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg); }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 .5rem; }
+
+/* The skip link Skerry puts first on every page: hidden until focused. */
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--bg); }
+
+.site-header { border-bottom: 1px solid var(--border); padding-block: .75rem; }
+.site-footer { border-top: 1px solid var(--border); margin-top: 3rem; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; color: inherit; text-decoration: none; }
+.nav-links { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+
+.lede { font-size: 1.2rem; color: var(--muted); margin: 0; }
+.muted { color: var(--muted); }
+
+.details { color: var(--muted); font-size: .9rem; }
+.draft { padding: .1rem .5rem; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); font-size: .8rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: .75rem 0 0; padding: 0; font-size: .85rem; }
+.tags a { display: block; padding: .2rem .7rem; border-radius: 99px; background: var(--bg-alt); color: inherit; text-decoration: none; }
+.tags a:hover { text-decoration: underline; }
+
+.post-card h2 { margin: 0; font-size: 1.5rem; }
+.post-card h2 a { color: inherit; text-decoration: none; }
+.post-card h2 a:hover { color: var(--accent); text-decoration: underline; }
+.post-card p { margin: .25rem 0; }
+
+.more-posts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--border); }
+.more-posts .details { display: block; }
+.more-posts .newer { margin-inline-start: auto; text-align: end; }
+
+/* A post's text: what Markdown becomes. */
+.prose { font-size: 1.1rem; line-height: 1.7; overflow-wrap: break-word; }
+.prose > .details { margin: 0 0 2rem; }
+.prose > .tags { margin-top: 2rem; }
+.prose p, .prose pre, .prose blockquote, .prose table, .prose :is(ul, ol):not(.tags, nav ol) { margin: 0 0 1.1em; }
+.prose h2, .prose h3, .prose h4 { margin: 2em 0 .6em; }
+.prose h2 { font-size: 1.6rem; }
+.prose h3 { font-size: 1.3rem; }
+.prose li:not(.tags li, nav li) + li { margin-top: .3em; }
+.prose code { padding: .1em .35em; border-radius: 5px; background: var(--bg-alt); font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.prose pre { overflow-x: auto; padding: 1rem 1.2rem; border-radius: 10px; background: var(--bg-alt); font-size: .9rem; line-height: 1.5; }
+.prose pre code { padding: 0; background: none; font-size: 1em; }
+.prose blockquote { padding-inline-start: 1.2rem; border-inline-start: 3px solid var(--accent); color: var(--muted); }
+.prose hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--border); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { padding: .5rem .8rem; border-bottom: 1px solid var(--border); text-align: start; }
+
+/* Code in a Markdown block that names its language, such as ```swift. */
+.tok-keyword { color: light-dark(#9b2393, #ff7ab2); }
+.tok-type { color: light-dark(#0b4f79, #8fd6ff); }
+.tok-string { color: light-dark(#a3200d, #ffb086); }
+.tok-comment { color: var(--muted); }
+.tok-number { color: light-dark(#1c00cf, #d9c97c); }
+.tok-property { color: light-dark(#23606b, #9be3b0); }
+
+/* Breadcrumbs, from .breadcrumbs() and Breadcrumbs(). */
+nav[aria-label="Breadcrumb"] ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1rem; padding: 0; color: var(--muted); font-size: .9rem; }
+nav[aria-label="Breadcrumb"] li + li::before { content: "›"; margin-inline-end: .5rem; }

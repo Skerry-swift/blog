@@ -1,0 +1,42 @@
+{
+  "originHash" : "21bc0724070ac8e8bb93778aa4e1f84fba0a4e3cae47e47d52a4a1a5d1e3f958",
+  "pins" : [
+    {
+      "identity" : "elementary",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/elementary-swift/elementary.git",
+      "state" : {
+        "revision" : "71521f6f710b523d572293b90646ea12befa5b9f",
+        "version" : "0.9.0"
+      }
+    },
+    {
+      "identity" : "skerry",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Skerry-swift/skerry.git",
+      "state" : {
+        "revision" : "bcee1e9af0f5e8e8e9f837b742ec97ff49253328",
+        "version" : "0.2.1"
+      }
+    },
+    {
+      "identity" : "swift-cmark",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-cmark.git",
+      "state" : {
+        "revision" : "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version" : "0.9.0"
+      }
+    },
+    {
+      "identity" : "yams",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpsim/Yams.git",
+      "state" : {
+        "revision" : "ec58c1dfc0eed69642d2a68458449e72edcdcabf",
+        "version" : "6.4.1"
+      }
+    }
+  ],
+  "version" : 3
+}
